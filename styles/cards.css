@@ -1,0 +1,111 @@
+/* =========================================
+   SHARED VIEW CONTAINER
+   Handles the outer group color (Blue/Red) & Rounded Corners
+   ========================================= */
+.shared-view {
+    display: flex;            /* Puts cards side by side */
+    gap: 2rem;                /* Space between the two cards */
+    padding: 1.5rem;          /* Padding inside the main container */
+    
+    background-color: #111;   /* Dark base for the faction tint */
+    
+    /* Faction Tint Logic & Rounded Corners */
+    border-radius: 1.5rem;    /* Soft rounded corners for the frame */
+    
+    /* Specific faction colors applied to border-left in HTML class (or here) */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5); /* Shadow for depth */
+}
+
+/* =========================================
+   DUAL CARD (Inner Card)
+   Handles individual card rounding and background
+   ========================================= */
+.duo-card {
+    flex: 1;                  /* Both cards take equal space (50% each roughly) */
+    padding: 1.2rem;          /* Internal spacing */
+    
+    border-radius: 1rem;      /* Rounded corners for the inner card */
+    
+    /* Glass Effect + Background Image */
+    background-color: rgba(255, 255, 255, 0.03); /* Very faint glass tint */
+    position: relative;       /* Needed for absolute background positioning */
+}
+
+/* Class Background Logic (Handles the different sizes) */
+.card-background {
+    position: absolute;       /* Overlay on top of card container */
+    top: 0; left: 0;
+    width: 100%;              /* Fill width */
+    height: 100%;             /* Fill height */
+    background-size: cover;   /* Scales image without distortion (handles varying sizes) */
+    background-position: center; 
+    opacity: 0.25;            /* Transparency for readability */
+}
+
+/* =========================================
+   HIERARCHY & TEXT STYLING
+   Controls font sizes to match priority order
+   ========================================= */
+
+/* 1. Character Name (Top, Largest) */
+.char-name {
+    font-size: 1.6rem;        /* Large size for immediate identification */
+    color: #fff;              /* Bright text */
+    margin-bottom: 0.5rem;    /* Spacing below */
+    font-weight: bold;        /* Bold weight for importance */
+    line-height: 1.3;         /* Good readability */
+}
+
+/* 2. Title & Level (Medium, Equal Size) */
+.info-group-level {
+    display: flex;            /* Aligns title and level side by side */
+    gap: 1rem;                /* Space between them */
+    margin-bottom: 0.6rem;
+}
+
+.title-badge, .level-badge {
+    font-size: 1.2rem;        /* Slightly smaller than name */
+    background: rgba(255,255,255,0.1); /* Subtle background pill */
+    padding: 4px 8px;
+    border-radius: 6px;      /* Rounded corners on badges too */
+    font-weight: 600;         /* Slightly bold */
+}
+
+/* 3. Game Mode & Origin Class (Medium Text) */
+.info-group-detail {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.badge-game-mode, .badge-origin-class {
+    font-size: 1rem;          /* Medium size */
+    color: #aaa;              /* Dimmed color for lower priority */
+    background: rgba(255,255,255,0.05); /* Very faint background */
+    padding: 2px 6px;
+    border-radius: 4px;      /* Soft rounded corners */
+}
+
+/* 4. Combat Style & Status (Smallest Text) */
+.info-group-status {
+    display: flex;
+    gap: 1rem;
+}
+
+.badge-combat-style, .badge-state {
+    font-size: 0.85rem;       /* Smallest size for bottom info */
+    color: #888;              /* Faintest text */
+    background: transparent;  /* No background for this lowest tier */
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
+/* =========================================
+   FACTION TINTS (Variables)
+   ========================================= */
+.faction-republic {
+    border-left: 6px solid var(--republic-main); /* Republic side glow */
+}
+.faction-imperial {
+    border-left: 6px solid var(--imperial-main); /* Imperial side glow */
+}
