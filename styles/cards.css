@@ -1,111 +1,142 @@
 /* =========================================
-   SHARED VIEW CONTAINER
-   Handles the outer group color (Blue/Red) & Rounded Corners
+   0. FACTION & PLAYER THEME VARIABLES
+   ========================================= */
+:root {
+    --republic-main: #0098D2;
+    --imperial-main: #BC1E22;
+    --shay-color: #7FFFD4;
+    --zan-color: #D8BFD8;
+    --guest-color: #E2E8F0;
+}
+
+/* =========================================
+   1. OUTER SQUAD CONTAINER (.shared-view)
+   Hugs 1 to 4 cards snugly, centered faction logo
    ========================================= */
 .shared-view {
-    display: flex;            /* Puts cards side by side */
-    gap: 2rem;                /* Space between the two cards */
-    padding: 1.5rem;          /* Padding inside the main container */
-    
-    background-color: #111;   /* Dark base for the faction tint */
-    
-    /* Faction Tint Logic & Rounded Corners */
-    border-radius: 1.5rem;    /* Soft rounded corners for the frame */
-    
-    /* Specific faction colors applied to border-left in HTML class (or here) */
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5); /* Shadow for depth */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5vw;
+    padding: 1.5vw;
+    width: fit-content;              /* Shrinks to hug 1–4 cards tightly */
+    max-width: 80vw;                 /* Scales safely on smaller PC screens */
+    margin: 0;
+    background-color: rgba(11, 15, 23, 0.85);
+    border-radius: 1.5rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.6);
+
+    /* Centered, single Faction Logo */
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+}
+
+.shared-view.faction-republic {
+    border: 0.15rem solid var(--republic-main);
+    box-shadow: 0 0 1.2rem rgba(0, 152, 210, 0.45);
+    background-image: url('../assets/logos/republic-logo.png');
+}
+
+.shared-view.faction-imperial {
+    border: 0.15rem solid var(--imperial-main);
+    box-shadow: 0 0 1.2rem rgba(188, 30, 34, 0.45);
+    background-image: url('../assets/logos/imperial-logo.png');
 }
 
 /* =========================================
-   DUAL CARD (Inner Card)
-   Handles individual card rounding and background
+   2. INNER CHARACTER CARD (.duo-card)
+   Sits cleanly OVER the centered faction logo
    ========================================= */
 .duo-card {
-    flex: 1;                  /* Both cards take equal space (50% each roughly) */
-    padding: 1.2rem;          /* Internal spacing */
-    
-    border-radius: 1rem;      /* Rounded corners for the inner card */
-    
-    /* Glass Effect + Background Image */
-    background-color: rgba(255, 255, 255, 0.03); /* Very faint glass tint */
-    position: relative;       /* Needed for absolute background positioning */
+    position: relative;
+    overflow: hidden;
+    width: clamp(15rem, 16vw, 19rem);
+    flex: 0 0 clamp(15rem, 16vw, 19rem);
+    padding: 1.1rem;
+    border-radius: 1rem;
+    border: 0.08rem solid rgba(255, 255, 255, 0.15);
+
+    /* Dark backdrop so Inner Card sits cleanly OVER the Outer Faction Logo */
+    background-color: rgba(11, 15, 23, 0.88);
+    backdrop-filter: blur(0.3rem);
 }
 
-/* Class Background Logic (Handles the different sizes) */
-.card-background {
-    position: absolute;       /* Overlay on top of card container */
-    top: 0; left: 0;
-    width: 100%;              /* Fill width */
-    height: 100%;             /* Fill height */
-    background-size: cover;   /* Scales image without distortion (handles varying sizes) */
-    background-position: center; 
-    opacity: 0.25;            /* Transparency for readability */
+/* Player Text Colors (Applied via .owner-shay / .owner-zan on .duo-card) */
+.duo-card.owner-shay {
+    color: var(--shay-color);
+}
+
+.duo-card.owner-zan {
+    color: var(--zan-color);
+}
+
+.duo-card.owner-guest {
+    color: var(--guest-color);
 }
 
 /* =========================================
-   HIERARCHY & TEXT STYLING
-   Controls font sizes to match priority order
+   3. INNER CLASS ARTWORK (.card-background)
+   Single image on the right, dark fade on the left
    ========================================= */
+.card-background {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: contain;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
 
-/* 1. Character Name (Top, Largest) */
-.char-name {
-    font-size: 1.6rem;        /* Large size for immediate identification */
-    color: #fff;              /* Bright text */
-    margin-bottom: 0.5rem;    /* Spacing below */
-    font-weight: bold;        /* Bold weight for importance */
-    line-height: 1.3;         /* Good readability */
+    /* Dark left-to-right fade so left text never clashes with right portrait */
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 1) 100%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 1) 100%);
 }
 
-/* 2. Title & Level (Medium, Equal Size) */
-.info-group-level {
-    display: flex;            /* Aligns title and level side by side */
-    gap: 1rem;                /* Space between them */
-    margin-bottom: 0.6rem;
-}
-
-.title-badge, .level-badge {
-    font-size: 1.2rem;        /* Slightly smaller than name */
-    background: rgba(255,255,255,0.1); /* Subtle background pill */
-    padding: 4px 8px;
-    border-radius: 6px;      /* Rounded corners on badges too */
-    font-weight: 600;         /* Slightly bold */
-}
-
-/* 3. Game Mode & Origin Class (Medium Text) */
-.info-group-detail {
+/* =========================================
+   4. CARD TEXT LAYOUT (Stacked, Single-Line)
+   ========================================= */
+.card-content {
+    position: relative;
+    z-index: 1;
     display: flex;
-    gap: 1rem;
-    margin-bottom: 0.4rem;
+    flex-direction: column;
+    gap: 0.3rem;
+    text-align: left;
 }
 
-.badge-game-mode, .badge-origin-class {
-    font-size: 1rem;          /* Medium size */
-    color: #aaa;              /* Dimmed color for lower priority */
-    background: rgba(255,255,255,0.05); /* Very faint background */
-    padding: 2px 6px;
-    border-radius: 4px;      /* Soft rounded corners */
+.char-name {
+    font-size: clamp(1.2rem, 1.3vw, 1.5rem);
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* 4. Combat Style & Status (Smallest Text) */
+.info-group-level,
+.info-group-detail,
 .info-group-status {
     display: flex;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.25rem;
 }
 
-.badge-combat-style, .badge-state {
-    font-size: 0.85rem;       /* Smallest size for bottom info */
-    color: #888;              /* Faintest text */
-    background: transparent;  /* No background for this lowest tier */
-    padding: 1px 4px;
-    border-radius: 4px;
-}
-
-/* =========================================
-   FACTION TINTS (Variables)
-   ========================================= */
-.faction-republic {
-    border-left: 6px solid var(--republic-main); /* Republic side glow */
-}
-.faction-imperial {
-    border-left: 6px solid var(--imperial-main); /* Imperial side glow */
+.title-badge,
+.level-badge,
+.badge-game-mode,
+.badge-origin-class,
+.badge-combat-style,
+.badge-state {
+    display: block;
+    font-size: clamp(0.8rem, 0.85vw, 0.95rem);
+    font-weight: 500;
+    color: inherit;                  /* Inherits Shay (#7FFFD4) or Zan (#D8BFD8) */
+    background: transparent;
+    padding: 0.1rem 0;
+    white-space: nowrap;             /* Prevents wrapping onto a 2nd line */
+    overflow: hidden;
+    text-overflow: ellipsis;
 }

@@ -65,30 +65,19 @@ body {
    5. Main Content Area (Glass Container)
    ========================================= */
 .app-main {
-    flex: 1;                 /* Takes available vertical space between header/footer */
-    
-    /* Glazed Effect */
+    flex: 1;
+    display: flex;                /* Places squad cards side-by-side when space allows */
+    flex-wrap: wrap;              /* Wraps onto a new row cleanly when full */
+    justify-content: center;      /* Centers your squad cards horizontally */
+    align-items: flex-start;      /* Keeps cards from stretching awkwardly tall */
+    gap: 2vw;                     /* Adds clean breathing room between every squad card */
+
     background-color: rgba(0, 0, 0, var(--glass-opacity));
-    backdrop-filter: blur(8px); /* Slight blur for depth */
-    
-    /* Rounded corners as requested */
-    border-radius: var(--border-radius-lg); 
-    
-    /* Left/Right Space with 15vw margins (adjustable) */
-    margin-left: 10vw;       /* Adds horizontal space on left edge */
-    margin-right: 10vw;      /* Adds horizontal space on right edge */
-    
-    /* 
-       If you prefer equal total width of 70% (70% = 100vw - 30vw margins)
-       You can use instead:
-       max-width: 70vw;
-       margin: 0 auto;        /* Centers the box with remaining space
-    */
-    
-    /* Internal spacing to prevent text touching edges */
-    padding: var(--spacing-unit); 
-    
-    /* No scroll when empty, but allows scroll with content */
+    backdrop-filter: blur(8px);
+    border-radius: var(--border-radius-lg);
+    margin-left: 10vw;
+    margin-right: 10vw;
+    padding: 2vw;
     overflow-y: auto;
 }
 
@@ -96,9 +85,16 @@ body {
    6. Footer (Bottom Bar)
    ========================================= */
 .app-footer {
-    text-align: center;      /* Center the copyright text */
-    padding: var(--spacing-unit) 0;
-    opacity: 0.8;            /* Slightly dimmed footer */
-    
-    flex-shrink: 0;          /* Prevents footer from shrinking with main area */
+    align-self: center;
+    padding: 0.4rem 1.2rem;
+    margin: 0.6rem 0;
+    border-radius: 2rem;
+    background-color: rgba(11, 15, 23, 0.85);
+    border: 0.08rem solid rgba(226, 183, 75, 0.35);
+    backdrop-filter: blur(0.3rem);
+    color: #C5A059;                  /* SWTOR metallic gold */
+    text-shadow: 0 0 0.5rem rgba(226, 183, 75, 0.35);
+    font-size: 0.85rem;
+    font-weight: 500;
+    flex-shrink: 0;
 }

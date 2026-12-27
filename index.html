@@ -4,108 +4,94 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Star Wars: The Old Republic Companion App</title>
-    
-    <!-- 
-      Important: This links the CSS file to our styles folder.
-      Since you prefer scalability, the CSS will use rem/em units instead of px.
-    -->
     <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/cards.css"> 
 </head>
 <body>
 
-    <!-- Header Area -->
     <header class="app-header">
-        <!-- 
-          Your SWTOR logo goes here with width set to 50em in CSS.
-          'alt' attribute provides accessibility description.
-        -->
         <img src="assets/logos/companion-app-logo.png" alt="SWTOR Companion App Logo" class="logo-img">
     </header>
 
-    <!-- Main Content Area (Glass Container) -->
-    <!-- This is where character cards will be added later -->
     <main class="app-main">
-         <!-- 
-           EXAMPLE DUO VIEW CONTAINER:
-           We will build the Shared View frame here. 
-           The background color is defined in CSS as 'faction-republic' or 'faction-imperial'.
-        -->
-        
-        <!-- SHARED VIEW WRAPPER (Example) -->
         <section class="shared-view faction-republic">
-
-            <!-- INNER CARD 1: SHAY'RYUJIN (Jedi Knight) -->
-            <article class="duo-card faction-republic">
-                
-                <!-- Class Background Image (Jedi Knight Portrait) -->
-                <!-- Using the placeholder path. Ensure file exists in assets/class-icons/jedi-knight.png -->
+            <article class="duo-card owner-shay">
                 <div class="card-background" style="background-image: url('assets/class-icons/jedi-knight.png'); opacity: 0.25;"></div>
-                
-                <!-- Content Wrapper for Text Hierarchy -->
                 <div class="card-content">
-                    
-                    <!-- 1. CHARACTER NAME (Most Important) -->
                     <h2 class="char-name">Shay'ryujin</h2>
-
-                    <!-- 2. TITLE & LEVEL (Equal Importance, Grouped) -->
                     <div class="info-group-level">
                         <span class="title-badge">Republic Main</span>
                         <span class="level-badge">Level 81</span>
                     </div>
-
-                    <!-- 3. GAME MODE & ORIGIN CLASS (Slightly Smaller, Grouped) -->
                     <div class="info-group-detail">
                         <span class="badge-game-mode">Game Mode: Standard</span>
                         <span class="badge-origin-class">Origin: Jedi Knight</span>
                     </div>
-
-                    <!-- 4. COMBAT STYLE & STATUS (Smallest Text, Bottom) -->
                     <div class="info-group-status">
                         <span class="badge-combat-style">Combat Style: Jedi Sage</span>
                         <span class="badge-state">Status: KOTFE Chapter XI</span>
                     </div>
-
                 </div>
             </article>
-
-            <!-- INNER CARD 2: ZAN ILON (Smuggler) -->
-            <article class="duo-card faction-republic">
-                
-                <!-- Class Background Image (Smuggler Portrait) -->
-                <!-- Using the placeholder path. Ensure file exists in assets/class-icons/smuggler.png -->
+            <article class="duo-card owner-zan">
                 <div class="card-background" style="background-image: url('assets/class-icons/smuggler.png'); opacity: 0.25;"></div>
-                
                 <div class="card-content">
-                    
-                    <!-- 1. CHARACTER NAME (Most Important) -->
                     <h2 class="char-name">Zan Ilon</h2>
-
-                    <!-- 2. TITLE & LEVEL (Equal Importance, Grouped) -->
                     <div class="info-group-level">
                         <span class="title-badge">Republic Main</span>
                         <span class="level-badge">Level 81</span>
                     </div>
-
-                    <!-- 3. GAME MODE & ORIGIN CLASS (Slightly Smaller, Grouped) -->
                     <div class="info-group-detail">
                         <span class="badge-game-mode">Game Mode: Standard</span>
                         <span class="badge-origin-class">Origin: Smuggler</span>
                     </div>
-
-                    <!-- 4. COMBAT STYLE & STATUS (Smallest Text, Bottom) -->
                     <div class="info-group-status">
                         <span class="badge-combat-style">Combat Style: Gunslinger</span>
                         <span class="badge-state">Status: KOTET Chapter II</span>
                     </div>
-
                 </div>
             </article>
-
+        </section>
+        <section class="shared-view faction-republic">
+            <article class="duo-card owner-shay">
+                <div class="card-background" style="background-image: url('assets/class-icons/jedi-knight.png'); opacity: 0.25;"></div>
+                <div class="card-content">
+                    <h2 class="char-name">Shay'ryujin</h2>
+                    <div class="info-group-level">
+                        <span class="title-badge">Republic Main</span>
+                        <span class="level-badge">Level 81</span>
+                    </div>
+                    <div class="info-group-detail">
+                        <span class="badge-game-mode">Game Mode: Standard</span>
+                        <span class="badge-origin-class">Origin: Jedi Knight</span>
+                    </div>
+                    <div class="info-group-status">
+                        <span class="badge-combat-style">Combat Style: Jedi Sage</span>
+                        <span class="badge-state">Status: KOTFE Chapter XI</span>
+                    </div>
+                </div>
+            </article>
+            <article class="duo-card owner-zan">
+                <div class="card-background" style="background-image: url('assets/class-icons/smuggler.png'); opacity: 0.25;"></div>
+                <div class="card-content">
+                    <h2 class="char-name">Zan Ilon</h2>
+                    <div class="info-group-level">
+                        <span class="title-badge">Republic Main</span>
+                        <span class="level-badge">Level 81</span>
+                    </div>
+                    <div class="info-group-detail">
+                        <span class="badge-game-mode">Game Mode: Standard</span>
+                        <span class="badge-origin-class">Origin: Smuggler</span>
+                    </div>
+                    <div class="info-group-status">
+                        <span class="badge-combat-style">Combat Style: Gunslinger</span>
+                        <span class="badge-state">Status: KOTET Chapter II</span>
+                    </div>
+                </div>
+            </article>
         </section>
     </main>
 
-    <!-- Footer Area (Optional for now, but good structure) -->
     <footer class="app-footer">
         <p>&copy; SWTOR Companion App</p>
     </footer>
