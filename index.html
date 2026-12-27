@@ -4,143 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Star Wars: The Old Republic Companion App</title>
+
     <link rel="stylesheet" href="styles/style.css">
-    <link rel="stylesheet" href="styles/cards.css"> 
+    <link rel="stylesheet" href="styles/cards.css">
+
+    <script src="https:/accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
     <header class="app-header">
         <img src="assets/logos/companion-app-logo.png" alt="SWTOR Companion App Logo" class="logo-img">
+        <div class="auth-bar">
+            <button id="login-btn" class="swtor-btn">Sign in with Google</button>
+            <span id="status-msg" class="status-msg">Sign in to load your SWTOR Holo-Records</span>
+        </div>
     </header>
 
     <main class="app-main">
-        <div class="faction-column rep-column">
-            <section class="shared-view faction-republic">
-                 <!-- Optional Group Title (only rendered when a group has a Title) -->
-                <h2 class="group-title">The Blind Duo</h2>
-
-                <!-- Row holding the 2 main cards + optional mini guest cards -->
-                <div class="squad-cards">
-                    <div class="duo-card owner-shay">
-                        <div class="card-background" style="background-image: url('assets/class-icons/jedi-knight.png'); opacity: 0.25;"></div>
-                        <div class="card-content">
-                            <h2 class="char-name">Shay'ryujin</h2>
-                            <div class="info-group-level">
-                                <span class="title-badge">Republic Main</span>
-                                <span class="level-badge">Level 81</span>
-                            </div>
-                            <div class="info-group-detail">
-                                <span class="badge-game-mode">Game Mode: Standard</span>
-                                <span class="badge-origin-class">Origin: Jedi Knight</span>
-                            </div>
-                            <div class="info-group-status">
-                                <span class="badge-combat-style">Combat Style: Jedi Sage</span>
-                                <span class="badge-state">Status: KOTFE Chapter XI</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="duo-card owner-zan">
-                        <div class="card-background" style="background-image: url('assets/class-icons/smuggler.png'); opacity: 0.25;"></div>
-                        <div class="card-content">
-                            <h2 class="char-name">Zan Ilon</h2>
-                            <div class="info-group-level">
-                                <span class="title-badge">Republic Main</span>
-                                <span class="level-badge">Level 81</span>
-                            </div>
-                            <div class="info-group-detail">
-                                <span class="badge-game-mode">Game Mode: Standard</span>
-                                <span class="badge-origin-class">Origin: Smuggler</span>
-                            </div>
-                            <div class="info-group-status">
-                                <span class="badge-combat-style">Combat Style: Gunslinger</span>
-                                <span class="badge-state">Status: KOTET Chapter II</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="guest-row">
-                    <div class="guest-card">
-                        <div class="card-background" style="background-image: url('assets/class-icons/imperial-agent.png');"></div>
-                        <div class="guest-content">
-                            <span class="guest-name">Darth Marr</span>
-                            <div class="guest-meta">
-                                <span>Level 80</span>
-                                <span class="guest-dot">•</span>
-                                <span>Sith Warrior</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="guest-card">
-                        <div class="card-background" style="background-image: url('assets/class-icons/bounty-hunter.png');"></div>
-                        <div class="guest-content">
-                            <span class="guest-name">Lana Beniko</span>
-                            <div class="guest-meta">
-                                <span>Level 80</span>
-                                <span class="guest-dot">•</span>
-                                <span>Sith Inquisitor</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-        
-        <div class="faction-column imp-column">
-            <section class="shared-view faction-imperial">
-                 <!-- Optional Group Title (only rendered when a group has a Title) -->
-                <h2 class="group-title">The Main Crew</h2>
-
-                <!-- Row holding the 2 main cards + optional mini guest cards -->
-                <div class="squad-cards">
-                    <div class="duo-card owner-shay">
-                        <div class="card-background" style="background-image: url('assets/class-icons/sith-inquisitor.png'); opacity: 0.25;"></div>
-                        <div class="card-content">
-                            <h2 class="char-name">Shay'demean</h2>
-                            <div class="info-group-level">
-                                <span class="title-badge">Imperial Main</span>
-                                <span class="level-badge">Level 83</span>
-                            </div>
-                            <div class="info-group-detail">
-                                <span class="badge-game-mode">Game Mode: Standard</span>
-                                <span class="badge-origin-class">Origin: Sith Inquisitor</span>
-                            </div>
-                            <div class="info-group-status">
-                                <span class="badge-combat-style">Combat Style: Sith Sorcerer</span>
-                                <span class="badge-state">Status: Completed Current Story</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="duo-card owner-zan">
-                        <div class="card-background" style="background-image: url('assets/class-icons/bounty-hunter.png'); opacity: 0.25;"></div>
-                        <div class="card-content">
-                            <h2 class="char-name">Lao'ree</h2>
-                            <div class="info-group-level">
-                                <span class="title-badge">Imperial Main</span>
-                                <span class="level-badge">Level 83</span>
-                            </div>
-                            <div class="info-group-detail">
-                                <span class="badge-game-mode">Game Mode: Standard</span>
-                                <span class="badge-origin-class">Origin: Bounty Hunter</span>
-                            </div>
-                            <div class="info-group-status">
-                                <span class="badge-combat-style">Combat Style: Mercenary</span>
-                                <span class="badge-state">Status: Completed Current Story</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-        
+        <div class="faction-column rep-column"></div>
+        <div class="faction-column imp-column"></div>
     </main>
 
     <footer class="app-footer">
         <p>&copy; SWTOR Companion App</p>
     </footer>
 
+    <script type="module" src="scripts/app.js"></script>
 </body>
 </html>

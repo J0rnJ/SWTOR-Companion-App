@@ -61,26 +61,63 @@ body {
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); 
 }
 
+.auth-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.swtor-btn {
+    padding: 0.55rem 1.4rem;
+    border-radius: 2rem;
+    background-color: rgba(11, 15, 23, 0.88);
+    border: 0.1rem solid #C5A059;
+    color: #C5A059;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.swtor-btn:hover {
+    background-color: rgba(197, 160, 89, 0.18);
+    box-shadow: 0 0 0.8rem rgba(197, 160, 89, 0.4);
+}
+
+.status-msg {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+
 /* =========================================
    5. Main Content Area (Snug 2-Column Faction Container)
    ========================================= */
 .app-main {
+    display: none;                   /* Hidden until data is loaded */
     flex: 1;
-    display: flex;
     flex-direction: row;
     align-items: flex-start;
-    gap: 1.5vw;                      /* Center gap between Republic & Imperial columns */
-    padding: 1.5vw;                  /* Outer space matches the center gap exactly */
+    gap: 1.5vw;
+    padding: 1.5vw;
     
-    width: fit-content;              /* Shrinks workable area to hug both columns snugly */
-    max-width: 92vw;                 /* Safety cap on smaller laptop screens */
-    margin: 0 auto;                  /* Centers the snug glass container on the screen */
+    width: fit-content;
+    max-width: 92vw;
+    margin: 0 auto;
 
     background-color: rgba(0, 0, 0, var(--glass-opacity));
     backdrop-filter: blur(8px);
     border-radius: var(--border-radius-lg);
     overflow-y: auto;
 }
+
+.app-main.is-loaded {
+    display: flex;                   /* Appears cleanly once squads render */
+}
+
 
 /* Faction Columns (Stack multiple squads vertically inside each faction) */
 .faction-column {
