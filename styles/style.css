@@ -62,23 +62,49 @@ body {
 }
 
 /* =========================================
-   5. Main Content Area (Glass Container)
+   5. Main Content Area (Snug 2-Column Faction Container)
    ========================================= */
 .app-main {
     flex: 1;
-    display: flex;                /* Places squad cards side-by-side when space allows */
-    flex-wrap: wrap;              /* Wraps onto a new row cleanly when full */
-    justify-content: center;      /* Centers your squad cards horizontally */
-    align-items: flex-start;      /* Keeps cards from stretching awkwardly tall */
-    gap: 2vw;                     /* Adds clean breathing room between every squad card */
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.5vw;                      /* Center gap between Republic & Imperial columns */
+    padding: 1.5vw;                  /* Outer space matches the center gap exactly */
+    
+    width: fit-content;              /* Shrinks workable area to hug both columns snugly */
+    max-width: 92vw;                 /* Safety cap on smaller laptop screens */
+    margin: 0 auto;                  /* Centers the snug glass container on the screen */
 
     background-color: rgba(0, 0, 0, var(--glass-opacity));
     backdrop-filter: blur(8px);
     border-radius: var(--border-radius-lg);
-    margin-left: 10vw;
-    margin-right: 10vw;
-    padding: 2vw;
     overflow-y: auto;
+}
+
+/* Faction Columns (Stack multiple squads vertically inside each faction) */
+.faction-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vw;                      /* Vertical gap between squads in the same faction */
+}
+
+/* Default Order: Republic Left (1), Imperial Right (2) */
+.rep-column {
+    order: 1;
+}
+
+.imp-column {
+    order: 2;
+}
+
+/* Add class="app-main swap-factions" later to flip them instantly */
+.app-main.swap-factions .rep-column {
+    order: 2;
+}
+
+.app-main.swap-factions .imp-column {
+    order: 1;
 }
 
 /* =========================================

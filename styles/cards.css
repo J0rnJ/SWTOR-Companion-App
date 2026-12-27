@@ -11,16 +11,14 @@
 
 /* =========================================
    1. OUTER SQUAD CONTAINER (.shared-view)
-   Hugs 1 to 4 cards snugly, centered faction logo
    ========================================= */
 .shared-view {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5vw;
+    flex-direction: column;          /* Title on top, cards row below */
+    gap: 0.9rem;
     padding: 1.5vw;
-    width: fit-content;              /* Shrinks to hug 1–4 cards tightly */
-    max-width: 80vw;                 /* Scales safely on smaller PC screens */
+    width: fit-content;              /* Still hugs the inner cards snugly */
+    max-width: 100%;
     margin: 0;
     background-color: rgba(11, 15, 23, 0.85);
     border-radius: 1.5rem;
@@ -30,6 +28,34 @@
     background-repeat: no-repeat;
     background-position: center center;
     background-size: contain;
+}
+
+/* Optional Group Header inside Outer Card */
+.group-title {
+    align-self: center;              /* Fits snugly around the title text instead of stretching wide */
+    padding: 0.35rem 1.25rem;
+    border-radius: 0.75rem;
+    background-color: rgba(11, 15, 23, 0.85);
+    backdrop-filter: blur(0.35rem);
+    border: 0.08rem solid rgba(255, 255, 255, 0.12);
+
+    font-size: clamp(1rem, 1.1vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.9);
+}
+
+/* Tints the Group Title text & subtle border to match the squad's Faction */
+.shared-view.faction-republic .group-title {
+    color: var(--republic-main);
+    border-color: rgba(0, 152, 210, 0.4);
+}
+
+.shared-view.faction-imperial .group-title {
+    color: var(--imperial-main);
+    border-color: rgba(188, 30, 34, 0.4);
 }
 
 .shared-view.faction-republic {
@@ -43,6 +69,15 @@
     box-shadow: 0 0 1.2rem rgba(188, 30, 34, 0.45);
     background-image: url('../assets/logos/imperial-logo.png');
 }
+
+/* Row holding the Inner Cards side-by-side */
+.squad-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5vw;
+}
+
 
 /* =========================================
    2. INNER CHARACTER CARD (.duo-card)
@@ -139,4 +174,67 @@
     white-space: nowrap;             /* Prevents wrapping onto a 2nd line */
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+/* =========================================
+   5. GUEST MINI-CARDS (Trio & Quadro Footer Row)
+   ========================================= */
+.guest-row {
+    display: flex;
+    gap: 1.5vw;
+    width: 100%;
+}
+
+.guest-card {
+    position: relative;              /* Anchors the absolute .card-background inside */
+    overflow: hidden;                /* Clips the image cleanly to the rounded corners */
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem 1rem;
+    border-radius: 0.75rem;
+    background-color: rgba(11, 15, 23, 0.88);
+    backdrop-filter: blur(0.3rem);
+    border: 0.08rem solid rgba(226, 232, 240, 0.25);
+    color: var(--guest-color);       /* #E2E8F0 */
+    text-align: left;
+}
+
+.guest-content {
+    position: relative;
+    z-index: 1;                      /* Keeps text cleanly above the background image */
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+/* Matches the exact portrait scale of .duo-card, cropped to the top/head */
+.guest-card .card-background {
+    background-size: auto 16rem;     /* Matches your main .duo-card height so portraits are 1:1 scale */
+    background-position: right top;  /* Anchors the top of the image (character's head/shoulders) */
+    opacity: 0.35;
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 1) 100%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 1) 100%);
+}
+
+.guest-name {
+    font-size: clamp(0.88rem, 0.95vw, 1.05rem);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.guest-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: clamp(0.75rem, 0.8vw, 0.88rem);
+    color: rgba(226, 232, 240, 0.75);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.guest-dot {
+    opacity: 0.5;
 }
